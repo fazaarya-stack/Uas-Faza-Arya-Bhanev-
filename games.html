@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Games</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="fade-in">
+  <h1>TOP UP GAME</h1>
+
+ <div class="nav-menu">
+    <a href="games.html">Games</a>
+    <a href="order.html">Order</a>
+    <a href="payment.html">Payment</a>
+    <a href="track.html">Track</a>
+  </div>
+
+  <div class="profile" onclick="toggleProfile()">
+    <div class="avatar">👤</div>
+    <span id="navUser">User</span>
+
+    <div class="profile-menu" id="profileMenu">
+      <p id="profileName"></p>
+      <hr>
+      <a href="track.html">📦 Order Saya</a>
+      <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+  </div>
+</nav>
+
+
+<h2>Pilih Game</h2>
+
+<div class="games">
+  <div class="game" onclick="pilih('Mobile Legends')">Mobile Legends</div>
+  <div class="game" onclick="pilih('Valorant')">Valorant</div>
+  <div class="game" onclick="pilih('Free Fire')">Free Fire</div>
+  <div class="game" onclick="pilih('PUBG')">PUBG</div>
+  <div class="game" onclick="pilih('Genshin Impact')">Genshin Impact</div>
+  <div class="game" onclick="pilih('Point Blank')">Point Blank</div>
+</div>
+
+<script>
+function pilih(game){
+  localStorage.setItem("game", game);
+  window.location.href = "order.html";
+}
+</script>
+<script src="js/navbar.js"></script>
+</body>
+</html>

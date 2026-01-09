@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Top Up Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body onload="cekLogin()">
+<nav class="fade-in">
+  <h1>TOP UP GAME</h1>
+  <div id="profile"></div>
+
+  <div class="nav-menu">
+    <a href="games.html">Games</a>
+    <a href="order.html">Order</a>
+    <a href="payment.html">Payment</a>
+    <a href="track.html">Track</a>
+  </div>
+
+  <div class="profile" onclick="toggleProfile()">
+    <div class="avatar">👤</div>
+    <span id="navUser">User</span>
+
+    <div class="profile-menu" id="profileMenu">
+      <p id="profileName"></p>
+      <hr>
+      <a href="track.html">📦 Order Saya</a>
+      <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+  </div>
+
+    
+</nav>
+
+
+<section class="hero">
+  <h2>Top Up Game Tercepat & Terpercaya</h2>
+  <a href="games.html" class="btn">Top Up Sekarang</a>
+</section>
+
+
+
+<script>
+function cekLogin(){
+  let user = localStorage.getItem("loginUser");
+  if(user){
+    document.getElementById("profile").innerHTML =
+      `<span>👤 ${user}</span> | <a href="track.html">Track Order</a>`;
+  }else{
+    window.location.href = "login.html";
+  }
+}
+</script>
+<script src="js/navbar.js"></script>
+
+</body>
+</html>

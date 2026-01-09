@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Pembayaran</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animate.css">
+</head>
+
+<body onload="loadOrder()">
+    <nav class="fade-in">
+  <h1>TOP UP GAME</h1>
+
+  <div class="nav-menu">
+    <a href="index.html">home</a>
+    <a href="games.html">Games</a>
+    <a href="order.html">Order</a>
+    <a href="payment.html">Payment</a>
+    <a href="track.html">Track</a>
+  </div>
+
+  <div class="profile" onclick="toggleProfile()">
+    <div class="avatar">👤</div>
+    <span id="navUser">User</span>
+
+    <div class="profile-menu" id="profileMenu">
+      <p id="profileName"></p>
+      <hr>
+      <a href="track.html">📦 Order Saya</a>
+      <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="box fade-in">
+  <h2>💳 Pembayaran</h2>
+
+  <p><b>Game:</b> <span id="game"></span></p>
+  <p><b>User ID:</b> <span id="userid"></span></p>
+  <p><b>Nominal:</b> <span id="nominal"></span></p>
+
+  <h3>Pilih Metode Pembayaran</h3>
+
+  <div class="pay-grid">
+    <button onclick="bayar('QRIS')">QRIS</button>
+    <button onclick="bayar('DANA')">DANA</button>
+    <button onclick="bayar('OVO')">OVO</button>
+    <button onclick="bayar('GoPay')">GoPay</button>
+    <button onclick="bayar('ShopeePay')">ShopeePay</button>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+function loadOrder(){
+  let order = getCurrentOrder();
+  if(!order){
+    alert("Order tidak ditemukan");
+    location.href = "games.html";
+    return;
+  }
+
+  document.getElementById("game").innerText = order.game;
+  document.getElementById("userid").innerText = order.userid;
+  document.getElementById("nominal").innerText = order.nominal;
+}
+
+function bayar(metode){
+  updateOrderPayment(metode);
+  alert("Pembayaran berhasil, pesanan diproses!");
+  location.href = "track.html";
+}
+</script>
+<script src="js/navbar.js"></script>
+</body>
+</html>

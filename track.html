@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Track Order</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/animate.css">
+</head>
+
+<body>
+    <nav class="fade-in">
+  <h1>TOP UP GAME</h1>
+
+  <div class="nav-menu">
+    <a href="index.html">home</a>
+    <a href="games.html">Games</a>
+    <a href="order.html">Order</a>
+    <a href="payment.html">Payment</a>
+    <a href="track.html">Track</a>
+  </div>
+
+  <div class="profile" onclick="toggleProfile()">
+    <div class="avatar">👤</div>
+    <span id="navUser">User</span>
+
+    <div class="profile-menu" id="profileMenu">
+      <p id="profileName"></p>
+      <hr>
+      <a href="track.html">📦 Order Saya</a>
+      <a href="#" onclick="logout()">🚪 Logout</a>
+    </div>
+  </div>
+</nav>
+
+
+<div class="box fade-in">
+  <h2>📦 Track Order</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID Order</th>
+        <th>Game</th>
+        <th>User ID</th>
+        <th>Nominal</th>
+        <th>Pembayaran</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="orderData"></tbody>
+  </table>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+let orders = getOrders();
+let html = "";
+
+orders.forEach(o=>{
+  html += `
+    <tr>
+      <td>${o.id}</td>
+      <td>${o.game}</td>
+      <td>${o.userid}</td>
+      <td>${o.nominal}</td>
+      <td>${o.payment || '-'}</td>
+      <td>${o.status}</td>
+    </tr>
+  `;
+});
+
+document.getElementById("orderData").innerHTML = html;
+</script>
+<script src="js/navbar.js"></script>
+</body>
+</html>
